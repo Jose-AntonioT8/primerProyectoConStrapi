@@ -719,7 +719,7 @@ export interface ApiPlanPlan extends Schema.CollectionType {
   info: {
     singularName: 'plan';
     pluralName: 'planes';
-    displayName: 'Plan';
+    displayName: 'Planes';
     description: 'Modelo de planes de usuarios';
   };
   options: {
