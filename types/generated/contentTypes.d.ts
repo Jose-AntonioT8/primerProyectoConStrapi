@@ -677,6 +677,114 @@ export interface PluginUsersPermissionsUser extends Schema.CollectionType {
   };
 }
 
+export interface ApiActividadActividad extends Schema.CollectionType {
+  collectionName: 'actividad';
+  info: {
+    singularName: 'actividad';
+    pluralName: 'actividades';
+    displayName: 'Actividad';
+    description: 'Modelo de actividades';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    nombre: Attribute.String & Attribute.Required;
+    descripcion: Attribute.Text;
+    ubicacion: Attribute.String;
+    estrellas: Attribute.Integer &
+      Attribute.SetMinMax<{
+        min: 0;
+        max: 5;
+      }>;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::actividad.actividad',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::actividad.actividad',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiPlanPlan extends Schema.CollectionType {
+  collectionName: 'plan';
+  info: {
+    singularName: 'plan';
+    pluralName: 'planes';
+    displayName: 'Plan';
+    description: 'Modelo de planes de usuarios';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    nombre: Attribute.String & Attribute.Required;
+    descripcion: Attribute.Text;
+    usuario: Attribute.Relation<
+      'api::plan.plan',
+      'manyToOne',
+      'api::usuario.usuario'
+    > &
+      Attribute.Required;
+    actividades: Attribute.Relation<
+      'api::plan.plan',
+      'oneToMany',
+      'api::actividad.actividad'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<'api::plan.plan', 'oneToOne', 'admin::user'> &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<'api::plan.plan', 'oneToOne', 'admin::user'> &
+      Attribute.Private;
+  };
+}
+
+export interface ApiUsuarioUsuario extends Schema.CollectionType {
+  collectionName: 'usuario';
+  info: {
+    singularName: 'usuario';
+    pluralName: 'usuarios';
+    displayName: 'Usuario';
+    description: 'Modelo de usuario del sistema';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    nombre: Attribute.String & Attribute.Required;
+    correo: Attribute.Email & Attribute.Required & Attribute.Unique;
+    contraseña: Attribute.Password & Attribute.Required;
+    planes: Attribute.Relation<
+      'api::usuario.usuario',
+      'oneToMany',
+      'api::plan.plan'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::usuario.usuario',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::usuario.usuario',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 declare module '@strapi/types' {
   export module Shared {
     export interface ContentTypes {
@@ -693,6 +801,9 @@ declare module '@strapi/types' {
       'plugin::users-permissions.permission': PluginUsersPermissionsPermission;
       'plugin::users-permissions.role': PluginUsersPermissionsRole;
       'plugin::users-permissions.user': PluginUsersPermissionsUser;
+      'api::actividad.actividad': ApiActividadActividad;
+      'api::plan.plan': ApiPlanPlan;
+      'api::usuario.usuario': ApiUsuarioUsuario;
     }
   }
 }
